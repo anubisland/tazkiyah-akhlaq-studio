@@ -1520,11 +1520,13 @@ body {
   }
 
   .brand-banner-logo {
-    height: 84px;
-    max-width: 68vw;
+    height: 82px;
+    max-width: calc(100vw - 96px);
   }
 
-  .header-gold-btn .btn-label {
-    display: none;
+  .header-gold-btn.settings-trigger {
+    width: 42px;
+    height: 42px;
+    font-size: 1.15rem;
   }
 }

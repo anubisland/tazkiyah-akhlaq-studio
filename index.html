@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#245143" id="metaThemeColor" />
+  <meta name="theme-color" content="#FAF8F5" id="metaThemeColor" />
   <meta name="description" content="تطبيق ويب تقدمي تفاعلي هادئ لتعلم علم التزكية وأعمال القلوب والآداب الشرعية والأخلاق الإسلامية على منهج أهل السنة والجماعة." />
   <title>التزكية والأخلاق (الآداب الشرعية) | Tazkiyah & Akhlaq Studio</title>
 
@@ -17,10 +17,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./css/styles.css?v=1.0.5" />
+  <link rel="stylesheet" href="./css/styles.css?v=1.0.6" />
 </head>
 <body>
-  <!-- Large Curved Islamic Header (Matching Sibling Studio Apps) -->
+  <!-- Large Curved Islamic Header (Matching Sibling Studio Apps: Logo + Single Settings Button) -->
   <header class="islamic-header">
     <div class="container header-inner">
       <a href="#overview" class="brand" data-view="overview" aria-label="الرئيسية - التزكية والأخلاق">
@@ -29,14 +29,7 @@
       </a>
 
       <div class="header-actions">
-        <button type="button" class="header-gold-btn" id="installPwaBtn" hidden aria-label="تثبيت التطبيق على الشاشة الرئيسية" title="تثبيت التطبيق">
-          <span aria-hidden="true">📲</span>
-          <span class="btn-label">تثبيت</span>
-        </button>
-        <button type="button" class="header-gold-btn settings-trigger" id="themeToggleBtn" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل المظهر">
-          <span id="themeToggleIcon" aria-hidden="true">🌙</span>
-        </button>
-        <button type="button" class="header-gold-btn settings-trigger" id="openSettingsBtn" aria-label="الإعدادات ودليل الاستخدام" title="الإعدادات ودليل الاستخدام">
+        <button type="button" class="header-gold-btn settings-trigger" id="openSettingsBtn" aria-label="الإعدادات والمظهر وتثبيت التطبيق" title="الإعدادات ودليل الاستخدام">
           <span aria-hidden="true">⚙️</span>
         </button>
       </div>
@@ -236,6 +229,7 @@
         <p class="muted-text">
           يعمل التطبيق دون إنترنت بعد الزيارة الأولى. للتثبيت على الجوال: من متصفح Safari اختر «مشاركة ← إضافة إلى الشاشة الرئيسية»، أو من Chrome اختر «تثبيت التطبيق».
         </p>
+        <button type="button" class="btn btn-primary btn-sm" id="installPwaBtn" hidden>📲 تثبيت التطبيق الآن</button>
       </div>
       <div class="settings-block">
         <h4>إدارة بياناتك المحلية</h4>
@@ -285,6 +279,6 @@
     </div>
   </nav>
 
-  <script src="./js/app.js?v=1.0.5"></script>
+  <script src="./js/app.js?v=1.0.6"></script>
 </body>
 </html>

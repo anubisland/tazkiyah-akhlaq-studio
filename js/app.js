@@ -86,10 +86,8 @@
   function applyPreferences() {
     document.documentElement.setAttribute('data-theme', userState.theme);
     document.documentElement.setAttribute('data-font', userState.font);
-    const icon = document.getElementById('themeToggleIcon');
-    if (icon) icon.textContent = userState.theme === 'dark' ? '☀️' : '🌙';
     const metaTheme = document.getElementById('metaThemeColor');
-    if (metaTheme) metaTheme.setAttribute('content', userState.theme === 'dark' ? '#112C24' : '#245143');
+    if (metaTheme) metaTheme.setAttribute('content', userState.theme === 'dark' ? '#06100d' : '#FAF8F5');
   }
 
   function toggleTheme() {
@@ -747,8 +745,8 @@
       });
     });
 
-    document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
-    document.getElementById('modalThemeToggleBtn').addEventListener('click', toggleTheme);
+    const modalThemeBtn = document.getElementById('modalThemeToggleBtn');
+    if (modalThemeBtn) modalThemeBtn.addEventListener('click', toggleTheme);
 
     document.getElementById('openSettingsBtn').addEventListener('click', () => {
       document.getElementById('settingsModal').hidden = false;
