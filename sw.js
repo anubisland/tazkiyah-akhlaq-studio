@@ -1,14 +1,15 @@
-const CACHE_NAME = 'tazkiyah-akhlaq-studio-v1.0.0';
+const CACHE_NAME = 'tazkiyah-akhlaq-studio-v1.0.1';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './css/styles.css?v=1.0.0',
-  './js/app.js?v=1.0.0',
+  './css/styles.css?v=1.0.1',
+  './js/app.js?v=1.0.1',
   './data/tazkiyah-akhlaq.json',
   './assets/pattern-header.svg',
   './assets/pattern-page.svg',
-  './icons/header-logo.png?v=1.0.0',
+  './assets/pattern-nav.svg',
+  './icons/header-logo.png?v=1.0.1',
   './icons/header-logo.png',
   './icons/icon-152.png',
   './icons/icon-192.png',

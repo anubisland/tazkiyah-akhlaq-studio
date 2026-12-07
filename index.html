@@ -17,61 +17,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./css/styles.css?v=1.0.0" />
+  <link rel="stylesheet" href="./css/styles.css?v=1.0.1" />
 </head>
 <body>
-  <!-- Calm Gradient Header with Custom App Banner Logo -->
-  <header class="app-header">
+  <!-- Large Curved Islamic Header (Matching Sibling Studio Apps) -->
+  <header class="islamic-header">
     <div class="container header-inner">
-      <a href="#overview" class="brand-link" data-view="overview" aria-label="الرئيسية - التزكية والأخلاق">
-        <img src="./icons/header-logo.png?v=1.0.0" alt="التزكية والأخلاق (الآداب الشرعية)" class="brand-logo" width="628" height="254" />
+      <a href="#overview" class="brand" data-view="overview" aria-label="الرئيسية - التزكية والأخلاق">
+        <img src="./icons/header-logo.png?v=1.0.1" alt="التزكية والأخلاق (الآداب الشرعية)" class="brand-banner-logo" width="628" height="254" />
         <h1 class="sr-only">التزكية والأخلاق (الآداب الشرعية)</h1>
       </a>
 
       <div class="header-actions">
-        <button type="button" class="header-pill-btn" id="installPwaBtn" hidden aria-label="تثبيت التطبيق على الشاشة الرئيسية">
+        <button type="button" class="header-gold-btn" id="installPwaBtn" hidden aria-label="تثبيت التطبيق على الشاشة الرئيسية" title="تثبيت التطبيق">
           <span aria-hidden="true">📲</span>
-          <span class="btn-label">تثبيت التطبيق</span>
+          <span class="btn-label">تثبيت</span>
         </button>
-        <button type="button" class="header-icon-btn" id="themeToggleBtn" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل المظهر">
+        <button type="button" class="header-gold-btn settings-trigger" id="themeToggleBtn" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل المظهر">
           <span id="themeToggleIcon" aria-hidden="true">🌙</span>
         </button>
-        <button type="button" class="header-icon-btn" id="openSettingsBtn" aria-label="الإعدادات ودليل الاستخدام" title="الإعدادات ودليل الاستخدام">
+        <button type="button" class="header-gold-btn settings-trigger" id="openSettingsBtn" aria-label="الإعدادات ودليل الاستخدام" title="الإعدادات ودليل الاستخدام">
           <span aria-hidden="true">⚙️</span>
         </button>
       </div>
     </div>
   </header>
-
-  <!-- Cohesive Gradient Navigation Menu -->
-  <nav class="app-nav" aria-label="التنقل الرئيسي">
-    <div class="container nav-inner">
-      <button type="button" class="nav-tab active" data-view="overview">
-        <span class="nav-icon" aria-hidden="true">🏡</span>
-        <span>الرئيسية</span>
-      </button>
-      <button type="button" class="nav-tab" data-view="pillars">
-        <span class="nav-icon" aria-hidden="true">🌿</span>
-        <span>الأركان الأربعة</span>
-      </button>
-      <button type="button" class="nav-tab" data-view="mirror">
-        <span class="nav-icon" aria-hidden="true">🪞</span>
-        <span>مرآة القلب</span>
-      </button>
-      <button type="button" class="nav-tab" data-view="compass">
-        <span class="nav-icon" aria-hidden="true">🧭</span>
-        <span>بوصلة المواقف</span>
-      </button>
-      <button type="button" class="nav-tab" data-view="muhasabah">
-        <span class="nav-icon" aria-hidden="true">📝</span>
-        <span>محاسبة النفس</span>
-      </button>
-      <button type="button" class="nav-tab" data-view="references">
-        <span class="nav-icon" aria-hidden="true">📚</span>
-        <span>المصادر</span>
-      </button>
-    </div>
-  </nav>
 
   <main class="container app-main" id="appMain">
     <!-- Loading State -->
@@ -83,6 +53,7 @@
     <!-- VIEW 1: Overview -->
     <section id="view-overview" class="view-section active" hidden>
       <div class="hero-card">
+        <div class="hero-glow" aria-hidden="true"></div>
         <div class="hero-content">
           <span class="hero-kicker">✦ منهج أهل السنة والجماعة — سكينة قلب وحسن خلق</span>
           <h2>رحلة هادئة في تزكية النفس والآداب الشرعية</h2>
@@ -287,6 +258,36 @@
     </div>
   </footer>
 
-  <script src="./js/app.js?v=1.0.0"></script>
+  <!-- Fixed Bottom Islamic Navigation Bar (Cohesive Emerald & Gold Gradient) -->
+  <nav class="islamic-nav" aria-label="التنقل الرئيسي">
+    <div class="islamic-nav-inner">
+      <button type="button" class="nav-tab active" data-view="overview">
+        <span class="tab-icon" aria-hidden="true">🏡</span>
+        <span>الرئيسية</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="pillars">
+        <span class="tab-icon" aria-hidden="true">🌿</span>
+        <span>الأركان</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="mirror">
+        <span class="tab-icon" aria-hidden="true">🪞</span>
+        <span>مرآة القلب</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="compass">
+        <span class="tab-icon" aria-hidden="true">🧭</span>
+        <span>البوصلة</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="muhasabah">
+        <span class="tab-icon" aria-hidden="true">📝</span>
+        <span>المحاسبة</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="references">
+        <span class="tab-icon" aria-hidden="true">📚</span>
+        <span>المصادر</span>
+      </button>
+    </div>
+  </nav>
+
+  <script src="./js/app.js?v=1.0.1"></script>
 </body>
 </html>

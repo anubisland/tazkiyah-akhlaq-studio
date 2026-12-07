@@ -4,16 +4,18 @@
    ========================================================================== */
 
 :root {
-  /* Overall App Background Gradient */
-  --bg-gradient: linear-gradient(160deg, #F7FAF7 0%, #EEF5F1 46%, #F8F4EC 100%);
+  /* Cohesive 3-Step Emerald, Gold & Calm Pastel Gradient System */
+  --bg: #FAF8F5;
+  --bg-gradient: radial-gradient(ellipse at top, rgba(197, 155, 39, 0.11), transparent 58%),
+                 linear-gradient(170deg, #F6FAF7 0%, #EEF6F1 48%, #FAF6EC 100%);
   --surface-card: rgba(255, 255, 255, 0.88);
   --surface-elevated: #FFFFFF;
-  --surface-muted: #F2F6F3;
+  --surface-muted: #F3F6F3;
 
-  /* Header & Navigation Cohesive Gradients */
-  --header-gradient: linear-gradient(135deg, #1B4337 0%, #275A4B 52%, #39715E 100%);
-  --nav-gradient: linear-gradient(180deg, rgba(248, 251, 249, 0.96) 0%, rgba(234, 243, 238, 0.96) 100%);
-  --hero-gradient: linear-gradient(135deg, #EDF6F1 0%, #F7F4EA 58%, #EEF4F8 100%);
+  /* Step 1: Deep Curved Header | Step 2: Rich Emerald Hero | Step 3: Medium Emerald Bottom Nav */
+  --header-gradient: linear-gradient(135deg, #0F4C3A 0%, #0a2e24 100%);
+  --hero-gradient: linear-gradient(135deg, #1b5c49 0%, #266c57 52%, #154537 100%);
+  --nav-gradient: linear-gradient(135deg, #357d66 0%, #2a6b56 100%);
 
   /* Typography & High-Contrast Ink */
   --ink-primary: #18302A;
@@ -22,38 +24,39 @@
   --ink-on-dark: #F7FAF8;
 
   /* Primary Calm Accents */
-  --brand-emerald: #265D4C;
-  --brand-emerald-hover: #1E4B3D;
-  --brand-gold: #B6862C;
-  --brand-gold-soft: #F7EED8;
+  --brand-emerald: #0F4C3A;
+  --brand-emerald-hover: #0a3629;
+  --brand-gold: #C59B27;
+  --brand-gold-light: #E2C26B;
+  --brand-gold-soft: rgba(197, 155, 39, 0.14);
 
-  /* Soft Colored Card Tokens (Pastel / Muted, Eye-Friendly) */
-  --sage-bg: #EBF4F0;
-  --sage-border: #C7DFD3;
-  --sage-accent: #245C4B;
+  /* Soft Colored Card Gradients (Pastel / Muted, Clearly Distinct & Restful) */
+  --sage-bg: linear-gradient(155deg, #d7f0e6 0%, #edf9f4 100%);
+  --sage-border: #82c7af;
+  --sage-accent: #0F6A53;
 
-  --sand-bg: #F9F3E7;
-  --sand-border: #E5D4B3;
-  --sand-accent: #875F1E;
+  --sand-bg: linear-gradient(155deg, #fcedc9 0%, #fef7e4 100%);
+  --sand-border: #deb45a;
+  --sand-accent: #9C6F12;
 
-  --sky-bg: #ECF4F9;
-  --sky-border: #C4DBEB;
-  --sky-accent: #2A5B7F;
+  --sky-bg: linear-gradient(155deg, #d5ecfa 0%, #ecf6fd 100%);
+  --sky-border: #7cb8dc;
+  --sky-accent: #1D648A;
 
-  --plum-bg: #F3EEF8;
-  --plum-border: #DACAE7;
-  --plum-accent: #63447A;
+  --plum-bg: linear-gradient(155deg, #e7dcf9 0%, #f4effd 100%);
+  --plum-border: #b395e0;
+  --plum-accent: #6D4C9E;
 
-  --rose-bg: #F9EFEF;
-  --rose-border: #E6CACA;
-  --rose-accent: #8B4343;
+  --rose-bg: linear-gradient(155deg, #f9e0e0 0%, #fdf2f2 100%);
+  --rose-border: #dda0a0;
+  --rose-accent: #9A3F3F;
 
   /* Borders, Radii & Soft Shadows */
-  --border-subtle: rgba(38, 93, 76, 0.14);
-  --shadow-soft: 0 8px 24px rgba(24, 48, 42, 0.06);
-  --shadow-hover: 0 12px 30px rgba(24, 48, 42, 0.10);
-  --radius-lg: 22px;
-  --radius-md: 16px;
+  --border-subtle: rgba(15, 76, 58, 0.14);
+  --shadow-soft: 0 8px 24px rgba(15, 45, 36, 0.08);
+  --shadow-hover: 0 12px 30px rgba(15, 45, 36, 0.14);
+  --radius-lg: 24px;
+  --radius-md: 18px;
   --radius-sm: 12px;
   --radius-pill: 999px;
 
@@ -63,47 +66,50 @@
 }
 
 [data-theme="dark"] {
-  --bg-gradient: linear-gradient(160deg, #101A17 0%, #15231F 50%, #1A211E 100%);
-  --surface-card: rgba(25, 39, 35, 0.90);
-  --surface-elevated: #1D2E29;
-  --surface-muted: #182723;
+  --bg: #06100d;
+  --bg-gradient: radial-gradient(ellipse at top, rgba(226, 194, 107, 0.08), transparent 55%),
+                 linear-gradient(160deg, #06100d 0%, #0d1f1a 50%, #121c19 100%);
+  --surface-card: rgba(16, 35, 29, 0.88);
+  --surface-elevated: #0f231d;
+  --surface-muted: #142b24;
 
-  --header-gradient: linear-gradient(135deg, #112C24 0%, #1B4035 55%, #265446 100%);
-  --nav-gradient: linear-gradient(180deg, rgba(20, 34, 30, 0.96) 0%, rgba(16, 28, 24, 0.96) 100%);
-  --hero-gradient: linear-gradient(135deg, #1A302A 0%, #242B24 58%, #1B2933 100%);
+  --header-gradient: linear-gradient(135deg, #0b3a2c 0%, #07231b 100%);
+  --hero-gradient: linear-gradient(135deg, #134436 0%, #1b5444 55%, #0e3228 100%);
+  --nav-gradient: linear-gradient(135deg, #255d4c 0%, #1b483a 100%);
 
-  --ink-primary: #EAF3EF;
+  --ink-primary: #F1F5F3;
   --ink-secondary: #BDD1CA;
   --ink-muted: #8FA8A0;
 
-  --brand-emerald: #52A88C;
-  --brand-emerald-hover: #64B89C;
-  --brand-gold: #D9AC54;
-  --brand-gold-soft: rgba(217, 172, 84, 0.16);
+  --brand-emerald: #34D399;
+  --brand-emerald-hover: #6EE7B7;
+  --brand-gold: #E2C26B;
+  --brand-gold-light: #F5D77A;
+  --brand-gold-soft: rgba(226, 194, 107, 0.16);
 
-  --sage-bg: #1A2F29;
-  --sage-border: #2C5045;
-  --sage-accent: #7CCBB0;
+  --sage-bg: linear-gradient(155deg, rgba(16, 94, 72, 0.45), rgba(14, 34, 28, 0.92));
+  --sage-border: rgba(52, 211, 153, 0.38);
+  --sage-accent: #6EE7B7;
 
-  --sand-bg: #2A251B;
-  --sand-border: #4D4029;
-  --sand-accent: #E2BE79;
+  --sand-bg: linear-gradient(155deg, rgba(180, 134, 26, 0.34), rgba(34, 28, 14, 0.92));
+  --sand-border: rgba(226, 194, 107, 0.42);
+  --sand-accent: #F5D77A;
 
-  --sky-bg: #192833;
-  --sky-border: #2B475C;
-  --sky-accent: #82BCE3;
+  --sky-bg: linear-gradient(155deg, rgba(29, 100, 138, 0.44), rgba(14, 28, 40, 0.92));
+  --sky-border: rgba(125, 211, 252, 0.38);
+  --sky-accent: #93DDFD;
 
-  --plum-bg: #261F2E;
-  --plum-border: #443554;
-  --plum-accent: #C7A8E0;
+  --plum-bg: linear-gradient(155deg, rgba(109, 76, 158, 0.42), rgba(26, 20, 42, 0.92));
+  --plum-border: rgba(192, 162, 245, 0.38);
+  --plum-accent: #DEC9FE;
 
-  --rose-bg: #2E1F20;
-  --rose-border: #523335;
-  --rose-accent: #E29B9B;
+  --rose-bg: linear-gradient(155deg, rgba(153, 45, 45, 0.36), rgba(38, 18, 20, 0.92));
+  --rose-border: rgba(248, 113, 113, 0.36);
+  --rose-accent: #FCA5A5;
 
-  --border-subtle: rgba(124, 203, 176, 0.16);
-  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.28);
-  --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.40);
+  --border-subtle: rgba(226, 194, 107, 0.18);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
 
 [data-font="large"] {
@@ -148,141 +154,163 @@ body {
 }
 
 /* ==========================================================================
-   Header (Calm Emerald Gradient + Custom Banner Logo)
+   Large Curved Islamic Header (Signature Studio Style)
    ========================================================================== */
-.app-header {
-  background-image: url('../assets/pattern-header.svg'), var(--header-gradient);
-  background-size: 120px 120px, cover;
-  color: var(--ink-on-dark);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 6px 22px rgba(17, 44, 36, 0.18);
-  position: relative;
-  z-index: 30;
+.islamic-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: #0b3a2c;
+  background-image:
+    url('../assets/pattern-header.svg'),
+    var(--header-gradient);
+  background-size: 96px 96px, 100% 100%;
+  border-radius: 0 0 2rem 2rem;
+  box-shadow: 0 2px 0 #C59B27, 0 8px 22px rgba(0, 0, 0, 0.25);
+  color: #E2C26B;
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding-block: 0.7rem;
+  gap: 0.75rem;
+  padding-block: 0.8rem;
 }
 
-.brand-link {
+.brand {
   display: inline-flex;
   align-items: center;
+  justify-content: flex-start;
+  flex: 1 1 0;
+  min-width: 0;
+  line-height: 0;
   text-decoration: none;
+}
+
+.brand-banner-logo {
+  display: block;
+  height: 108px;
+  width: auto;
+  max-width: min(460px, 70vw);
+  object-fit: contain;
+  object-position: right center;
+  transform: translateY(-2px);
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.38));
   transition: transform 0.2s ease;
 }
 
-.brand-link:hover {
-  transform: translateY(-1px);
-}
-
-.brand-logo {
-  height: 68px;
-  width: auto;
-  max-width: min(290px, 64vw);
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.22));
+.brand:hover .brand-banner-logo {
+  transform: translateY(-2px) scale(1.015);
 }
 
 .header-actions {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  flex-shrink: 0;
 }
 
-.header-icon-btn,
-.header-pill-btn {
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.13);
-  color: #FFFFFF;
-  backdrop-filter: blur(8px);
-  cursor: pointer;
-  font-family: inherit;
-  transition: background 0.2s ease, transform 0.15s ease;
-}
-
-.header-icon-btn {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
+.header-gold-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
-}
-
-.header-pill-btn {
-  border-radius: var(--radius-pill);
-  padding: 0.48rem 0.9rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
   gap: 0.35rem;
+  border: 1px solid rgba(226, 194, 107, 0.55);
+  background: rgba(255, 255, 255, 0.11);
+  color: #F5D77A;
+  padding: 0.48rem 0.85rem;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease, transform 0.15s ease;
 }
 
-.header-icon-btn:hover,
-.header-pill-btn:hover {
-  background: rgba(255, 255, 255, 0.24);
-  transform: translateY(-1px);
+.header-gold-btn.settings-trigger {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  font-size: 1.25rem;
+}
+
+.header-gold-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.header-gold-btn:active {
+  transform: scale(0.95);
 }
 
 /* ==========================================================================
-   Navigation Menu (Cohesive Soft Gradient Sticky Bar)
+   Fixed Bottom Islamic Navigation Bar (Cohesive Emerald & Gold Gradient)
    ========================================================================== */
-.app-nav {
-  position: sticky;
-  top: 0;
-  z-index: 25;
-  background: var(--nav-gradient);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-subtle);
-  box-shadow: 0 4px 14px rgba(24, 48, 42, 0.05);
+.islamic-nav {
+  position: fixed;
+  bottom: 0;
+  inset-inline: 0;
+  z-index: 45;
+  background-color: #2f745e;
+  background-image:
+    url('../assets/pattern-nav.svg'),
+    var(--nav-gradient);
+  background-size: 80px 80px, 100% 100%;
+  border-radius: 1.4rem 1.4rem 0 0;
+  box-shadow: 0 -2px 0 #C59B27, 0 -6px 18px rgba(15, 45, 36, 0.22);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-.nav-inner {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding-block: 0.6rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.nav-inner::-webkit-scrollbar {
-  display: none;
+.islamic-nav-inner {
+  max-width: 920px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding-inline: 0.35rem;
 }
 
 .nav-tab {
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--ink-secondary);
-  font-family: inherit;
-  font-size: 0.93rem;
-  font-weight: 600;
-  padding: 0.5rem 0.95rem;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  white-space: nowrap;
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
-  transition: all 0.2s ease;
+  justify-content: center;
+  gap: 0.2rem;
+  border: none;
+  background: transparent;
+  color: rgba(246, 240, 222, 0.9);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.62rem 0.25rem 0.56rem;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.15s ease;
+  position: relative;
 }
 
 .nav-tab:hover {
-  background: var(--sage-bg);
-  color: var(--sage-accent);
+  color: #FFFFFF;
 }
 
 .nav-tab.active {
-  background: linear-gradient(135deg, #255A4A 0%, #37705E 100%);
-  color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(37, 90, 74, 0.22);
+  color: #F5D77A;
+  font-weight: 700;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+}
+
+.nav-tab.active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 32px;
+  height: 3.5px;
+  border-radius: 0 0 4px 4px;
+  background: #F5D77A;
+}
+
+.tab-icon {
+  font-size: 1.18rem;
+  line-height: 1.1;
 }
 
 /* ==========================================================================
@@ -349,44 +377,77 @@ body {
 }
 
 /* ==========================================================================
-   Hero Card
+   Hero Card (Step 2: Medium-Rich Calm Emerald — Matching Sibling Studios)
    ========================================================================== */
 .hero-card {
-  background: var(--hero-gradient);
-  border: 1px solid var(--sage-border);
+  position: relative;
+  overflow: hidden;
   border-radius: var(--radius-lg);
-  padding: 2rem;
-  box-shadow: var(--shadow-soft);
+  background-color: #1d5d4a;
+  background-image:
+    url('../assets/pattern-nav.svg'),
+    linear-gradient(135deg, #236b55 0%, #195342 100%);
+  background-size: 80px 80px, 100% 100%;
+  border: 1.5px solid rgba(226, 194, 107, 0.42);
+  color: #f6faf8;
+  padding: 1.85rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 8px 24px rgba(15, 50, 39, 0.18);
   display: grid;
-  grid-template-columns: 1.55fr 1fr;
-  gap: 1.6rem;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 1.4rem;
   align-items: center;
+}
+
+[data-theme="dark"] .hero-card {
+  background-color: #153e32;
+  background-image:
+    url('../assets/pattern-nav.svg'),
+    linear-gradient(135deg, #1b4d3e 0%, #12362b 100%);
+  color: #f1f7f4;
+}
+
+.hero-glow {
+  position: absolute;
+  inset-inline-start: -3rem;
+  top: -3rem;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  background: rgba(226, 194, 107, 0.2);
+  filter: blur(42px);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-kicker {
   display: inline-block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--sage-accent);
-  background: var(--sage-bg);
-  border: 1px solid var(--sage-border);
-  padding: 0.28rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #F5D77A;
+  background: rgba(226, 194, 107, 0.18);
+  border: 1px solid rgba(226, 194, 107, 0.36);
+  padding: 0.26rem 0.82rem;
   border-radius: var(--radius-pill);
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.7rem;
 }
 
 .hero-content h2 {
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.65rem;
   font-family: var(--font-serif);
   font-size: clamp(1.6rem, 3vw, 2.2rem);
-  line-height: 1.4;
-  color: var(--ink-primary);
+  line-height: 1.38;
+  color: #FFFFFF;
 }
 
 .hero-desc {
-  margin: 0 0 1.4rem;
-  color: var(--ink-secondary);
-  font-size: 0.98rem;
+  margin: 0 0 1.25rem;
+  color: rgba(244, 249, 247, 0.9);
+  font-size: 0.95rem;
 }
 
 .hero-cta {
@@ -395,18 +456,40 @@ body {
   gap: 0.65rem;
 }
 
+.hero-card .btn-primary {
+  background: linear-gradient(135deg, #E2C26B 0%, #C59B27 100%);
+  color: #10261F;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.hero-card .btn-soft-gold,
+.hero-card .btn-outline {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.hero-card .btn-soft-gold:hover,
+.hero-card .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+
 .hero-stats {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.8rem;
+  gap: 0.75rem;
 }
 
 .stat-tile {
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(226, 194, 107, 0.3);
   border-radius: var(--radius-md);
-  padding: 1rem;
+  padding: 0.95rem 0.75rem;
   text-align: center;
+  backdrop-filter: blur(4px);
 }
 
 .stat-value {
@@ -414,13 +497,13 @@ body {
   font-family: var(--font-serif);
   font-size: 1.75rem;
   font-weight: 700;
-  color: var(--brand-emerald);
+  color: #F5D77A;
   line-height: 1.2;
 }
 
 .stat-label {
   font-size: 0.84rem;
-  color: var(--ink-secondary);
+  color: rgba(240, 248, 244, 0.88);
 }
 
 /* ==========================================================================
@@ -1249,30 +1332,35 @@ body {
 
 .toast {
   position: fixed;
-  bottom: 1.5rem;
+  bottom: 5.5rem;
   left: 50%;
   transform: translateX(-50%);
-  background: #1B4337;
+  background: #0F4C3A;
   color: #FFFFFF;
+  border: 1px solid rgba(226, 194, 107, 0.5);
   padding: 0.65rem 1.3rem;
   border-radius: var(--radius-pill);
   font-size: 0.9rem;
   font-weight: 600;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
   z-index: 80;
 }
 
 /* ==========================================================================
-   Footer
+   Footer (Extra bottom padding so fixed bottom nav never covers it)
    ========================================================================== */
 .app-footer {
   margin-top: auto;
   border-top: 1px solid var(--border-subtle);
-  background: var(--nav-gradient);
-  padding-block: 1.2rem;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 1.25rem 0 5.6rem;
   text-align: center;
   font-size: 0.88rem;
   color: var(--ink-secondary);
+}
+
+[data-theme="dark"] .app-footer {
+  background: rgba(15, 35, 29, 0.65);
 }
 
 .app-footer p {
@@ -1293,11 +1381,12 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .brand-logo {
-    height: 54px;
+  .brand-banner-logo {
+    height: 84px;
+    max-width: 68vw;
   }
 
-  .header-pill-btn .btn-label {
+  .header-gold-btn .btn-label {
     display: none;
   }
 }
