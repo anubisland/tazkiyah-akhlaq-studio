@@ -9,6 +9,9 @@
   let selectedMirrorId = null;
   let activeScenarioIndex = 0;
   let deferredInstallPrompt = null;
+  let currentLessonAudio = null;
+  const PLAYBACK_RATES = [1, 1.25, 1.5, 0.85];
+  let currentRateIndex = 0;
 
   const defaultState = {
     theme: 'light',
@@ -233,7 +236,8 @@
           </div>
           <div class="lesson-footer">
             <span>📚 ${escapeHtml(lesson.citations[0]?.book || 'مصدر معتمد')}</span>
-            <span class="${isDone ? 'done-tag' : ''}">${isDone ? '✓ مكتمل' : 'اقرأ الدرس ←'}</span>
+            <span class="audio-badge">🎧 صوتي</span>
+            <span class="${isDone ? 'done-tag' : ''}">${isDone ? '✓ مكتمل' : 'اقرأ واستمع ←'}</span>
           </div>
         </article>
       `;
@@ -260,17 +264,50 @@
     return null;
   }
 
+  function formatAudioTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '00:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function stopLessonAudio() {
+    if (currentLessonAudio) {
+      currentLessonAudio.pause();
+      currentLessonAudio.src = '';
+      currentLessonAudio = null;
+    }
+  }
+
   function openLessonModal(lessonId) {
     const found = findLessonById(lessonId);
     if (!found) return;
+    stopLessonAudio();
     const { lesson, pillar } = found;
     const isDone = userState.completedLessons.includes(lesson.id);
+    const audioSrc = `./audio/${lesson.id}.mp3`;
 
     const body = document.getElementById('lessonModalBody');
     body.innerHTML = `
       <span class="hero-kicker">${pillar.icon} ${escapeHtml(pillar.title)}</span>
       <h2 id="lessonModalTitle" style="font-family: var(--font-serif); margin: 0.4rem 0 0.5rem;">${escapeHtml(lesson.title)}</h2>
       <p class="muted-text">${escapeHtml(lesson.summary)}</p>
+
+      <div class="lesson-audio-player" aria-label="مشغل الصوت للدرس">
+        <div class="audio-player-head">
+          <span class="audio-player-title">🎧 استمع للدرس (بصوت شاكر وتلاوة الشيخ الحصري)</span>
+          <button type="button" class="audio-speed-btn" id="audioSpeedBtn" title="سرعة القراءة">${PLAYBACK_RATES[currentRateIndex]}x</button>
+        </div>
+        <div class="audio-controls-row">
+          <button type="button" class="audio-play-btn" id="audioPlayBtn">▶ تشغيل</button>
+          <button type="button" class="audio-skip-btn" id="audioBackBtn" title="رجوع 10 ثوانٍ">↺ 10ث</button>
+          <button type="button" class="audio-skip-btn" id="audioFwdBtn" title="تقديم 10 ثوانٍ">10ث ↻</button>
+          <div class="audio-progress-wrap">
+            <input type="range" class="audio-seek" id="audioSeek" min="0" max="100" value="0" step="0.1" aria-label="تقدم الصوت" />
+            <span class="audio-time" id="audioTime">00:00 / 00:00</span>
+          </div>
+        </div>
+      </div>
 
       <div class="modal-section">
         <h4>🌿 المحاور الأساسية</h4>
@@ -331,6 +368,75 @@
     });
 
     document.getElementById('closeModalActionBtn').addEventListener('click', closeModals);
+
+    // Wire lesson audio player
+    const audio = new Audio(audioSrc);
+    audio.preload = 'metadata';
+    audio.playbackRate = PLAYBACK_RATES[currentRateIndex];
+    currentLessonAudio = audio;
+
+    const playBtn = document.getElementById('audioPlayBtn');
+    const backBtn = document.getElementById('audioBackBtn');
+    const fwdBtn = document.getElementById('audioFwdBtn');
+    const seekEl = document.getElementById('audioSeek');
+    const timeEl = document.getElementById('audioTime');
+    const speedBtn = document.getElementById('audioSpeedBtn');
+
+    const updateTimeUI = () => {
+      const dur = audio.duration || 0;
+      const cur = audio.currentTime || 0;
+      if (dur > 0) seekEl.value = String((cur / dur) * 100);
+      timeEl.textContent = `${formatAudioTime(cur)} / ${formatAudioTime(dur)}`;
+    };
+
+    audio.addEventListener('loadedmetadata', updateTimeUI);
+    audio.addEventListener('timeupdate', updateTimeUI);
+    audio.addEventListener('ended', () => {
+      playBtn.textContent = '▶ إعادة التشغيل';
+    });
+    audio.addEventListener('error', () => {
+      playBtn.textContent = '⚠️ الصوت غير متاح';
+      playBtn.disabled = true;
+    });
+
+    playBtn.addEventListener('click', async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          playBtn.textContent = '⏸ إيقاف مؤقت';
+        } catch {
+          showToast('تعذر تشغيل الصوت، حاول مرة أخرى');
+        }
+      } else {
+        audio.pause();
+        playBtn.textContent = '▶ متابعة';
+      }
+    });
+
+    backBtn.addEventListener('click', () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 10);
+      updateTimeUI();
+    });
+
+    fwdBtn.addEventListener('click', () => {
+      audio.currentTime = Math.min(audio.duration || audio.currentTime + 10, audio.currentTime + 10);
+      updateTimeUI();
+    });
+
+    seekEl.addEventListener('input', () => {
+      if (audio.duration) {
+        audio.currentTime = (Number(seekEl.value) / 100) * audio.duration;
+        updateTimeUI();
+      }
+    });
+
+    speedBtn.addEventListener('click', () => {
+      currentRateIndex = (currentRateIndex + 1) % PLAYBACK_RATES.length;
+      const r = PLAYBACK_RATES[currentRateIndex];
+      audio.playbackRate = r;
+      speedBtn.textContent = `${r}x`;
+    });
+
     document.getElementById('lessonModal').hidden = false;
   }
 
@@ -616,6 +722,7 @@
      Modals, Events & PWA
      ======================================================================== */
   function closeModals() {
+    stopLessonAudio();
     document.getElementById('lessonModal').hidden = true;
     document.getElementById('settingsModal').hidden = true;
   }

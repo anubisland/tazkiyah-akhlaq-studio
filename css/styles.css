@@ -1287,6 +1287,126 @@ body {
   background: var(--surface-muted);
 }
 
+/* ==========================================================================
+   Lesson Audio Player (Shakir Neural + Sheikh Al-Husary)
+   ========================================================================== */
+.lesson-audio-player {
+  margin-top: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--sage-bg);
+  border: 1.5px solid var(--sage-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.audio-player-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.audio-player-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--sage-accent);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.audio-speed-btn {
+  border: 1px solid var(--sage-border);
+  background: var(--surface-elevated);
+  color: var(--sage-accent);
+  border-radius: var(--radius-pill);
+  padding: 0.22rem 0.65rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.audio-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.audio-play-btn {
+  background: linear-gradient(135deg, #0F4C3A 0%, #1E6B54 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(226, 194, 107, 0.45);
+  border-radius: var(--radius-pill);
+  padding: 0.48rem 1rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 112px;
+  justify-content: center;
+}
+
+.audio-skip-btn {
+  border: 1px solid var(--sage-border);
+  background: var(--surface-elevated);
+  color: var(--ink-primary);
+  border-radius: var(--radius-pill);
+  padding: 0.42rem 0.7rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.audio-progress-wrap {
+  flex: 1 1 180px;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.audio-seek {
+  flex: 1;
+  accent-color: #0F4C3A;
+  cursor: pointer;
+  direction: ltr;
+}
+
+[data-theme="dark"] .audio-seek {
+  accent-color: #34D399;
+}
+
+.audio-time {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.audio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sage-accent);
+  background: rgba(255, 255, 255, 0.65);
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+}
+
+[data-theme="dark"] .audio-badge {
+  background: rgba(0, 0, 0, 0.25);
+}
+
 .modal-section h4 {
   margin: 0 0 0.45rem;
   color: var(--brand-emerald);
