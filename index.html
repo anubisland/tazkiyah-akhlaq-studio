@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#245143" id="metaThemeColor" />
+  <meta name="description" content="تطبيق ويب تقدمي تفاعلي هادئ لتعلم علم التزكية وأعمال القلوب والآداب الشرعية والأخلاق الإسلامية على منهج أهل السنة والجماعة." />
+  <title>التزكية والأخلاق (الآداب الشرعية) | Tazkiyah & Akhlaq Studio</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./icons/icon-152.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css?v=1.0.0" />
+</head>
+<body>
+  <!-- Calm Gradient Header with Custom App Banner Logo -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <a href="#overview" class="brand-link" data-view="overview" aria-label="الرئيسية - التزكية والأخلاق">
+        <img src="./icons/header-logo.png?v=1.0.0" alt="التزكية والأخلاق (الآداب الشرعية)" class="brand-logo" width="628" height="254" />
+        <h1 class="sr-only">التزكية والأخلاق (الآداب الشرعية)</h1>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="header-pill-btn" id="installPwaBtn" hidden aria-label="تثبيت التطبيق على الشاشة الرئيسية">
+          <span aria-hidden="true">📲</span>
+          <span class="btn-label">تثبيت التطبيق</span>
+        </button>
+        <button type="button" class="header-icon-btn" id="themeToggleBtn" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل المظهر">
+          <span id="themeToggleIcon" aria-hidden="true">🌙</span>
+        </button>
+        <button type="button" class="header-icon-btn" id="openSettingsBtn" aria-label="الإعدادات ودليل الاستخدام" title="الإعدادات ودليل الاستخدام">
+          <span aria-hidden="true">⚙️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cohesive Gradient Navigation Menu -->
+  <nav class="app-nav" aria-label="التنقل الرئيسي">
+    <div class="container nav-inner">
+      <button type="button" class="nav-tab active" data-view="overview">
+        <span class="nav-icon" aria-hidden="true">🏡</span>
+        <span>الرئيسية</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="pillars">
+        <span class="nav-icon" aria-hidden="true">🌿</span>
+        <span>الأركان الأربعة</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="mirror">
+        <span class="nav-icon" aria-hidden="true">🪞</span>
+        <span>مرآة القلب</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="compass">
+        <span class="nav-icon" aria-hidden="true">🧭</span>
+        <span>بوصلة المواقف</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="muhasabah">
+        <span class="nav-icon" aria-hidden="true">📝</span>
+        <span>محاسبة النفس</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="references">
+        <span class="nav-icon" aria-hidden="true">📚</span>
+        <span>المصادر</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="container app-main" id="appMain">
+    <!-- Loading State -->
+    <div id="loadingState" class="loading-box">
+      <div class="spinner"></div>
+      <p>جارٍ تحميل واحة التزكية والأخلاق والآداب الشرعية...</p>
+    </div>
+
+    <!-- VIEW 1: Overview -->
+    <section id="view-overview" class="view-section active" hidden>
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="hero-kicker">✦ منهج أهل السنة والجماعة — سكينة قلب وحسن خلق</span>
+          <h2>رحلة هادئة في تزكية النفس والآداب الشرعية</h2>
+          <p class="hero-desc">
+            مساحة يومية لطيفة تجمع بين التأصيل الشرعي الرصين والتطبيق العملي اليسير؛ لتصفية أعمال القلوب، وإحياء الآداب النبوية في الكلام والبيت والمجتمع، وتحويل العلم إلى خطوات يومية متزنة بلا تكلف.
+          </p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary" data-view="pillars">🌿 استكشف الأركان الأربعة</button>
+            <button type="button" class="btn btn-soft-gold" data-view="mirror">🪞 افتح مرآة القلب</button>
+            <button type="button" class="btn btn-outline" data-view="compass">🧭 جرّب بوصلة المواقف</button>
+          </div>
+        </div>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h3>الأركان الأربعة للتزكية والأخلاق</h3>
+          <p>بطاقات هادئة مرمّزة بالألوان لتصفّح المنهج حسب المحور والعمق.</p>
+        </div>
+      </div>
+      <div class="pillars-overview-grid" id="overviewPillarsGrid"></div>
+
+      <div class="section-head">
+        <div>
+          <h3>أدوات تفاعلية للقلب والسلوك</h3>
+          <p>تطبيقات عملية غير وعظية تساعدك على التأمل الصادق وحسن التصرف في المواقف اليومية.</p>
+        </div>
+      </div>
+      <div class="features-grid">
+        <button type="button" class="feature-card card-sage" data-view="mirror">
+          <span class="feature-badge">تأمل قلبي</span>
+          <span class="feature-emoji" aria-hidden="true">🪞</span>
+          <h4>مرآة القلب والخلق</h4>
+          <p>اختر شعورك أو حالتك القلبية الآن، واكتشف جذرها العلمي ودليلها من الكتاب والسنة وخطوة عملية لطيفة لثلاث دقائق.</p>
+        </button>
+
+        <button type="button" class="feature-card card-sand" data-view="compass">
+          <span class="feature-badge">مواقف واقعية</span>
+          <span class="feature-emoji" aria-hidden="true">🧭</span>
+          <h4>بوصلة المواقف والآداب</h4>
+          <p>تدرّب على 6 مواقف يومية (الغضب، الغيبة، الوالدين، الجار، العمل، الثناء) وقارن بين الرد الراقي والمنزلقات الخفية.</p>
+        </button>
+
+        <button type="button" class="feature-card card-plum" data-view="muhasabah">
+          <span class="feature-badge">ورد يومي</span>
+          <span class="feature-emoji" aria-hidden="true">📝</span>
+          <h4>محاسبة النفس الرفيقة</h4>
+          <p>متابعة يومية هادئة لخمس عادات تزكوية مع دفتر تأملات خاص يُحفظ محلياً في جهازك فقط.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Four Pillars & Lessons -->
+    <section id="view-pillars" class="view-section" hidden>
+      <div class="section-head split">
+        <div>
+          <h2>الأركان الأربعة والدروس التأصيلية</h2>
+          <p>انقر على أي بطاقة لعرض الأدلة من القرآن والسنة، كلام أهل العلم، المنزلق المحتمل، والخطوة العملية.</p>
+        </div>
+        <div class="search-box">
+          <label for="lessonSearchInput" class="sr-only">ابحث في الدروس</label>
+          <input type="search" id="lessonSearchInput" placeholder="ابحث عن موضوع (الإخلاص، الغضب، الجار...)" />
+        </div>
+      </div>
+
+      <div class="filter-pills" id="pillarFilterPills" role="tablist" aria-label="تصفية حسب الركن"></div>
+
+      <div class="lessons-grid" id="lessonsGrid"></div>
+    </section>
+
+    <!-- VIEW 3: Daily Heart & Character Mirror -->
+    <section id="view-mirror" class="view-section" hidden>
+      <div class="section-head">
+        <div>
+          <h2>مرآة القلب والخلق</h2>
+          <p>كيف حال قلبك الآن؟ اختر الحالة الأقرب لما تشعر به لتتلقى توجيهاً هادئاً مؤصلاً وخطوة تطبيقية يسيرة.</p>
+        </div>
+      </div>
+
+      <div class="mirror-states-grid" id="mirrorStatesGrid"></div>
+
+      <div id="mirrorResultPanel" class="mirror-result-panel" hidden></div>
+    </section>
+
+    <!-- VIEW 4: Situation & Ethics Compass -->
+    <section id="view-compass" class="view-section" hidden>
+      <div class="section-head split">
+        <div>
+          <h2>بوصلة المواقف والآداب</h2>
+          <p>اختر موقفاً من مواقف الحياة اليومية، وجرّب الاستجابة الأقرب للهدي النبوي والآداب الشرعية.</p>
+        </div>
+        <div class="compass-score-pill" id="compassScorePill">المواقف المكتملة: 0 / 6</div>
+      </div>
+
+      <div class="compass-tabs" id="compassScenarioTabs"></div>
+      <div class="compass-stage" id="compassStage"></div>
+    </section>
+
+    <!-- VIEW 5: Practical Muhasabah & Daily Check-in -->
+    <section id="view-muhasabah" class="view-section" hidden>
+      <div class="section-head split">
+        <div>
+          <h2>التطبيق العملي ومحاسبة النفس اليومية</h2>
+          <p>وقفة هادئة رحيمة لمتابعة خطواتك اليومية وتدوين خواطرك التزكوية (تُحفظ بياناتك محلياً على جهازك فقط).</p>
+        </div>
+        <div class="date-pill" id="todayDateLabel"></div>
+      </div>
+
+      <div class="muhasabah-layout">
+        <div class="soft-panel card-sage">
+          <div class="panel-head">
+            <h3>تفقّد اليوم (5 وقفات يسيرة)</h3>
+            <span class="progress-badge" id="checkinProgressBadge">0 / 5</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="checkinProgressFill" style="width: 0%"></div>
+          </div>
+          <div class="checkin-list" id="checkinList"></div>
+        </div>
+
+        <div class="soft-panel card-plum">
+          <div class="panel-head">
+            <h3>دفتر التأمل والنمو الشخصي</h3>
+            <span class="privacy-chip">🔒 محفوظ محلياً فقط</span>
+          </div>
+          <label for="reflectionInput" class="input-label">ما النعمة التي تشكرها اليوم؟ أو ما الخلق الذي تنوي تحسينه غداً؟</label>
+          <textarea id="reflectionInput" rows="4" placeholder="اكتب خاطرة قصيرة صادقة لنفسك..."></textarea>
+          <div class="panel-actions">
+            <button type="button" class="btn btn-primary" id="saveReflectionBtn">💾 حفظ الخاطرة</button>
+            <button type="button" class="btn btn-outline" id="clearReflectionBtn">مسح الحقل</button>
+          </div>
+
+          <div class="saved-notes-section">
+            <h4>تأملاتك السابقة</h4>
+            <div id="savedNotesList" class="saved-notes-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: Authoritative References -->
+    <section id="view-references" class="view-section" hidden>
+      <div class="section-head">
+        <div>
+          <h2>المصادر والكتب المعتمدة</h2>
+          <p>استُقيت مفاهيم هذا التطبيق وأدلته وتوجيهاته من أمهات كتب التزكية والأخلاق والآداب الشرعية عند أهل السنة والجماعة.</p>
+        </div>
+      </div>
+      <div class="references-grid" id="referencesGrid"></div>
+    </section>
+  </main>
+
+  <!-- Lesson Detail Modal -->
+  <div class="modal-backdrop" id="lessonModal" hidden role="dialog" aria-modal="true" aria-labelledby="lessonModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeLessonModalBtn" aria-label="إغلاق">✕</button>
+      <div id="lessonModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Settings & Guide Modal -->
+  <div class="modal-backdrop" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card modal-compact">
+      <button type="button" class="modal-close" id="closeSettingsModalBtn" aria-label="إغلاق">✕</button>
+      <h3 id="settingsModalTitle">⚙️ الإعدادات ودليل الاستخدام</h3>
+      <div class="settings-block">
+        <h4>المظهر وحجم الخط</h4>
+        <div class="settings-row">
+          <span>وضع الألوان الهادئ</span>
+          <button type="button" class="btn btn-outline btn-sm" id="modalThemeToggleBtn">تبديل الوضع الليلي / النهاري</button>
+        </div>
+        <div class="settings-row">
+          <span>حجم الخط للقراءة المريحة</span>
+          <div class="font-size-group">
+            <button type="button" class="btn btn-outline btn-sm" data-font="normal">عادي</button>
+            <button type="button" class="btn btn-outline btn-sm" data-font="large">كبير</button>
+          </div>
+        </div>
+      </div>
+      <div class="settings-block">
+        <h4>تثبيت التطبيق على الشاشة الرئيسية (PWA)</h4>
+        <p class="muted-text">
+          يعمل التطبيق دون إنترنت بعد الزيارة الأولى. للتثبيت على الجوال: من متصفح Safari اختر «مشاركة ← إضافة إلى الشاشة الرئيسية»، أو من Chrome اختر «تثبيت التطبيق».
+        </p>
+      </div>
+      <div class="settings-block">
+        <h4>إدارة بياناتك المحلية</h4>
+        <p class="muted-text">جميع تأملاتك والدروس المكتملة محفوظة داخل متصفحك فقط ولا تُرسل لأي خادم خارجي.</p>
+        <button type="button" class="btn btn-danger-soft btn-sm" id="resetProgressBtn">إعادة ضبط التقدم والملاحظات المحلية</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gentle Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <p>التزكية والأخلاق (الآداب الشرعية) — منهج أهل السنة والجماعة • <strong>anubisland</strong></p>
+      <p class="footer-sub">تطبيق ويب تقدمي (PWA) هادئ ومفتوح للتعلم الذاتي والتأمل اليومي</p>
+    </div>
+  </footer>
+
+  <script src="./js/app.js?v=1.0.0"></script>
+</body>
+</html>
