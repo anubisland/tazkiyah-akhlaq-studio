@@ -176,7 +176,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-block: 0.8rem;
+  padding-block: 1.1rem;
 }
 
 .brand {
@@ -191,9 +191,9 @@ body {
 
 .brand-banner-logo {
   display: block;
-  height: 108px;
+  height: 136px;
   width: auto;
-  max-width: min(460px, 70vw);
+  max-width: min(560px, 76vw);
   object-fit: contain;
   object-position: right center;
   transform: translateY(-2px);
@@ -1517,6 +1517,12 @@ body {
   .hero-card,
   .muhasabah-layout {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    padding-block: 0.8rem;
   }
 
   .brand-banner-logo {
