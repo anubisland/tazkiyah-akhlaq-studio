@@ -648,7 +648,7 @@
       if (e.key === 'Escape') closeModals();
     });
 
-    document.querySelectorAll('[data-font]').forEach((btn) => {
+    document.querySelectorAll('.font-size-group button[data-font]').forEach((btn) => {
       btn.addEventListener('click', () => {
         userState.font = btn.dataset.font;
         saveState();
