@@ -1287,6 +1287,23 @@ body {
   background: var(--surface-muted);
 }
 
+.lesson-detail-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.lesson-detail-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
 /* ==========================================================================
    Lesson Audio Player (Shakir Neural + Sheikh Al-Husary)
    ========================================================================== */

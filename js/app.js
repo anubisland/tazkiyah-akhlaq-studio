@@ -100,6 +100,9 @@
   }
 
   function switchView(viewName, options = {}) {
+    if (activeView === 'lesson' && viewName !== 'lesson') {
+      stopLessonAudio();
+    }
     activeView = viewName;
     document.querySelectorAll('.view-section').forEach((sec) => {
       const match = sec.id === `view-${viewName}`;
@@ -107,8 +110,9 @@
       sec.classList.toggle('active', match);
     });
 
+    const navTarget = viewName === 'lesson' ? 'pillars' : viewName;
     document.querySelectorAll('.nav-tab').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.view === viewName);
+      btn.classList.toggle('active', btn.dataset.view === navTarget);
     });
 
     if (viewName === 'pillars' && options.pillarId) {
@@ -287,11 +291,15 @@
     const isDone = userState.completedLessons.includes(lesson.id);
     const audioSrc = `./audio/${lesson.id}.mp3`;
 
-    const body = document.getElementById('lessonModalBody');
+    const body = document.getElementById('lessonDetailContainer');
     body.innerHTML = `
-      <span class="hero-kicker">${pillar.icon} ${escapeHtml(pillar.title)}</span>
-      <h2 id="lessonModalTitle" style="font-family: var(--font-serif); margin: 0.4rem 0 0.5rem;">${escapeHtml(lesson.title)}</h2>
-      <p class="muted-text">${escapeHtml(lesson.summary)}</p>
+      <article class="lesson-detail-card">
+        <div class="lesson-detail-topbar">
+          <button type="button" class="btn btn-outline btn-sm" id="backToPillarsBtn">→ العودة إلى الدروس</button>
+          <span class="hero-kicker" style="margin:0; background: var(--sage-bg); color: var(--sage-accent); border-color: var(--sage-border);">${pillar.icon} ${escapeHtml(pillar.title)}</span>
+        </div>
+        <h2 id="lessonModalTitle" style="font-family: var(--font-serif); margin: 0.4rem 0 0.5rem;">${escapeHtml(lesson.title)}</h2>
+        <p class="muted-text">${escapeHtml(lesson.summary)}</p>
 
       <div class="lesson-audio-player" aria-label="مشغل الصوت للدرس">
         <div class="audio-player-head">
@@ -348,9 +356,13 @@
         <button type="button" class="btn btn-primary" id="toggleLessonDoneBtn">
           ${isDone ? '✓ تم إتمام الدرس (انقر للإلغاء)' : '✓ تعليم الدرس كمكتمل'}
         </button>
-        <button type="button" class="btn btn-outline" id="closeModalActionBtn">إغلاق</button>
+        <button type="button" class="btn btn-outline" id="closeModalActionBtn">→ العودة إلى الدروس</button>
       </div>
+      </article>
     `;
+
+    const backToLessons = () => switchView('pillars');
+    document.getElementById('backToPillarsBtn').addEventListener('click', backToLessons);
 
     document.getElementById('toggleLessonDoneBtn').addEventListener('click', () => {
       const idx = userState.completedLessons.indexOf(lesson.id);
@@ -364,10 +376,12 @@
       saveState();
       renderOverview();
       renderLessonsGrid();
-      openLessonModal(lesson.id);
+      const btn = document.getElementById('toggleLessonDoneBtn');
+      const nowDone = userState.completedLessons.includes(lesson.id);
+      if (btn) btn.textContent = nowDone ? '✓ تم إتمام الدرس (انقر للإلغاء)' : '✓ تعليم الدرس كمكتمل';
     });
 
-    document.getElementById('closeModalActionBtn').addEventListener('click', closeModals);
+    document.getElementById('closeModalActionBtn').addEventListener('click', backToLessons);
 
     // Wire lesson audio player
     const audio = new Audio(audioSrc);
@@ -437,7 +451,7 @@
       speedBtn.textContent = `${r}x`;
     });
 
-    document.getElementById('lessonModal').hidden = false;
+    switchView('lesson');
   }
 
   /* ========================================================================
@@ -722,8 +736,6 @@
      Modals, Events & PWA
      ======================================================================== */
   function closeModals() {
-    stopLessonAudio();
-    document.getElementById('lessonModal').hidden = true;
     document.getElementById('settingsModal').hidden = true;
   }
 
@@ -742,7 +754,6 @@
       document.getElementById('settingsModal').hidden = false;
     });
 
-    document.getElementById('closeLessonModalBtn').addEventListener('click', closeModals);
     document.getElementById('closeSettingsModalBtn').addEventListener('click', closeModals);
 
     document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {

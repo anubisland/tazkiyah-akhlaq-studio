@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./css/styles.css?v=1.0.4" />
+  <link rel="stylesheet" href="./css/styles.css?v=1.0.5" />
 </head>
 <body>
   <!-- Large Curved Islamic Header (Matching Sibling Studio Apps) -->
@@ -205,15 +205,12 @@
       </div>
       <div class="references-grid" id="referencesGrid"></div>
     </section>
-  </main>
 
-  <!-- Lesson Detail Modal -->
-  <div class="modal-backdrop" id="lessonModal" hidden role="dialog" aria-modal="true" aria-labelledby="lessonModalTitle">
-    <div class="modal-card">
-      <button type="button" class="modal-close" id="closeLessonModalBtn" aria-label="إغلاق">✕</button>
-      <div id="lessonModalBody"></div>
-    </div>
-  </div>
+    <!-- VIEW 7: Inline Lesson Reader (Header & Bottom Menu stay visible) -->
+    <section id="view-lesson" class="view-section" hidden>
+      <div id="lessonDetailContainer"></div>
+    </section>
+  </main>
 
   <!-- Settings & Guide Modal -->
   <div class="modal-backdrop" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
@@ -288,6 +285,6 @@
     </div>
   </nav>
 
-  <script src="./js/app.js?v=1.0.4"></script>
+  <script src="./js/app.js?v=1.0.5"></script>
 </body>
 </html>
