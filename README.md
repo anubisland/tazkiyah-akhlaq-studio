@@ -16,3 +16,7 @@
 
 ## النشر على GitHub Pages
 المشروع مبني بالكامل بمسارات نسبية نظيفة (`./`) ويحوي `.nojekyll` ليعمل مباشرة على GitHub Pages دون أي خطوات بناء.
+
+## Hosting
+
+Also served at https://tazkiyah.elwazir.org/ (self-hosted). Deploy with `scripts/deploy_elwazir.sh`.
