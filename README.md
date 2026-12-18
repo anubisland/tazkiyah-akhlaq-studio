@@ -20,3 +20,16 @@
 ## Hosting
 
 Also served at https://tazkiyah.elwazir.org/ (self-hosted). Deploy with `scripts/deploy_elwazir.sh`.
+
+## Run locally
+
+No build step or dependencies. Serve the folder over HTTP (the app fetches its JSON data and registers a service worker, so `file://` will not work):
+
+```bash
+python3 -m http.server 8080
+# open http://localhost:8080/
+```
+
+## Deploy
+
+Live at https://tazkiyah.elwazir.org/. From an up-to-date `main`, run `scripts/deploy_elwazir.sh` (needs SSH access to the host). When changing cached assets, bump `CACHE_NAME` in `sw.js` and the `?v=` query strings in `index.html`/`sw.js` together.

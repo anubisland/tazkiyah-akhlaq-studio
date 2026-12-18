@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tazkiyah-akhlaq-studio-v1.0.7';
+const CACHE_NAME = 'tazkiyah-akhlaq-studio-v1.0.8';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -49,6 +49,13 @@ self.addEventListener('fetch', (event) => {
         }
         return networkResponse;
       })
-      .catch(() => caches.match(request))
+      .catch(() =>
+        caches.match(request).then((cached) => {
+          if (cached) return cached;
+          // Offline navigation to a URL that was never cached: serve the app shell.
+          if (request.mode === 'navigate') return caches.match('./index.html');
+          return Response.error();
+        })
+      )
   );
 });

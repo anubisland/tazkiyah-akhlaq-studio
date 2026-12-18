@@ -4,7 +4,7 @@
   "description": "تطبيق ويب تقدمي تفاعلي هادئ لتعلم علم التزكية وأعمال القلوب والآداب الشرعية والأخلاق الإسلامية على منهج أهل السنة والجماعة.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
